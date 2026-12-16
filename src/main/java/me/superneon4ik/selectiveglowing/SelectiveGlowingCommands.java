@@ -10,6 +10,9 @@ import net.minecraft.server.permissions.Permission;
 import net.minecraft.server.permissions.PermissionLevel;
 import net.minecraft.world.entity.Entity;
 
+import java.util.UUID;
+import java.util.stream.Collectors;
+
 import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.Commands.literal;
 
@@ -47,7 +50,7 @@ public class SelectiveGlowingCommands {
                                     var targets = EntityArgument.getEntities(context, "targets");
                                     var displayPlayers = EntityArgument.getPlayers(context, "displayplayers");
                                     for (Entity target : targets) {
-                                        SelectiveGlowing.setGlowing(target, displayPlayers);
+                                        SelectiveGlowing.setGlowingUUID(target, displayPlayers.stream().map(Entity::getUUID).collect(Collectors.toSet()));
                                     }
                                     context.getSource().sendSuccess(() -> Component.literal(String.format("%d entities are now glowing for %d player(s).",
                                             targets.size(), displayPlayers.size())), false);

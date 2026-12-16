@@ -155,13 +155,13 @@ public final class SelectiveGlowing {
         return FLAGS;
     }
 
-    public static void setGlowing(Entity target, Collection<ServerPlayer> displayPlayers) {
-        state.getState().put(target.getUUID(), displayPlayers.stream().map(Entity::getUUID).collect(Collectors.toSet()));
-        updateMetadata(target);
-    }
+//    public static void setGlowing(Entity target, Collection<ServerPlayer> displayPlayers) {
+//        state.getState().put(target.getUUID(), displayPlayers.stream().map(Entity::getUUID).collect(Collectors.toSet()));
+//        updateMetadata(target);
+//    }
 
-    public static void setGlowingUUID(Entity target, Collection<UUID> displayPlayers) {
-        state.getState().put(target.getUUID(), (Set<UUID>) displayPlayers);
+    public static void setGlowingUUID(Entity target, Set<UUID> displayPlayers) {
+        state.getState().put(target.getUUID(), displayPlayers);
         updateMetadata(target);
     }
 
