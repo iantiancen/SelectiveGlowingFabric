@@ -160,6 +160,11 @@ public final class SelectiveGlowing {
         updateMetadata(target);
     }
 
+    public static void setGlowingUUID(Entity target, Collection<UUID> displayPlayers) {
+        state.getState().put(target.getUUID(), (Set<UUID>) displayPlayers);
+        updateMetadata(target);
+    }
+
     public static void resetGlowing(Entity target) {
         state.getState().remove(target.getUUID());
         updateMetadata(target);
