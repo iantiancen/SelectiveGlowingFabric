@@ -2,12 +2,16 @@ package me.superneon4ik.selectiveglowing;
 
 import com.mojang.brigadier.Command;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.permission.v1.PermissionPredicates;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.permissions.Permission;
+import net.minecraft.server.permissions.PermissionCheck;
 import net.minecraft.server.permissions.PermissionLevel;
+import net.minecraft.server.permissions.PermissionProviderCheck;
 import net.minecraft.world.entity.Entity;
 
 import java.util.UUID;
@@ -20,7 +24,7 @@ public class SelectiveGlowingCommands {
 
     public static void register() {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> dispatcher.register(literal("glow")
-                .requires(source -> source.permissions().hasPermission(new Permission.HasCommandLevel(PermissionLevel.GAMEMASTERS)))
+                .requires(PermissionPredicates.require(Identifier.parse("selectiveglowing.commands"), PermissionLevel.GAMEMASTERS))
                 .executes(context -> {
                     context.getSource().sendSuccess(() ->
                             Component.empty()
